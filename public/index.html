@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lost and Found Portal – Report and find lost items quickly. A modern, community-driven web application for managing lost and found items.">
+    <title>Lost & Found Portal – Report & Recover Items</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NOTIFICATION TOAST ===== -->
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo">
+                <span class="logo-icon">🔍</span>
+                <span class="logo-text">Lost<span class="logo-accent">&</span>Found</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#home" class="nav-link active" data-page="home" id="nav-home">Home</a>
+                <a href="#add" class="nav-link" data-page="add" id="nav-add">Report Item</a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon" id="theme-icon">🌙</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="hero-section">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Lost Something?<br>
+                <span class="hero-gradient-text">We'll Help You Find It.</span>
+            </h1>
+            <p class="hero-subtitle">
+                A community-driven portal to report and recover lost items.
+                Post what you've lost or found and help reunite people with their belongings.
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-primary btn-lg" id="hero-report-btn">
+                    <span>📢</span> Report an Item
+                </button>
+                <button class="btn btn-outline btn-lg" id="hero-browse-btn">
+                    <span>📋</span> Browse Items
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" id="stat-total">0</span>
+                    <span class="stat-label">Total Items</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" id="stat-lost">0</span>
+                    <span class="stat-label">Lost Items</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" id="stat-found">0</span>
+                    <span class="stat-label">Found Items</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" id="stat-resolved">0</span>
+                    <span class="stat-label">Resolved</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+        <!-- HOME PAGE -->
+        <section class="page page-home active" id="page-home">
+
+            <!-- Search & Filter Bar -->
+            <div class="toolbar" id="toolbar">
+                <div class="toolbar-container">
+                    <div class="search-box" id="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="search-input" class="search-input" placeholder="Search items by name, description, or location..." aria-label="Search items">
+                        <button class="search-clear" id="search-clear" aria-label="Clear search">&times;</button>
+                    </div>
+                    <div class="filter-group" id="filter-group">
+                        <button class="filter-btn active" data-filter="all" id="filter-all">
+                            <span>📦</span> All
+                        </button>
+                        <button class="filter-btn" data-filter="lost" id="filter-lost">
+                            <span>🔴</span> Lost
+                        </button>
+                        <button class="filter-btn" data-filter="found" id="filter-found">
+                            <span>🟢</span> Found
+                        </button>
+                        <button class="filter-btn" data-filter="resolved" id="filter-resolved">
+                            <span>✅</span> Resolved
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items Grid -->
+            <div class="items-section">
+                <div class="section-header">
+                    <h2 class="section-title" id="section-title">All Items</h2>
+                    <span class="item-count" id="item-count">0 items</span>
+                </div>
+                <div class="items-grid" id="items-grid">
+                    <!-- Cards render here dynamically -->
+                </div>
+                <!-- Loading state -->
+                <div class="loading-state" id="loading-state">
+                    <div class="loading-spinner"></div>
+                    <p>Loading items...</p>
+                </div>
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <div class="empty-icon">📭</div>
+                    <h3>No items found</h3>
+                    <p>Try adjusting your search or filter, or be the first to report an item!</p>
+                    <button class="btn btn-primary" id="empty-report-btn">Report an Item</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADD ITEM PAGE -->
+        <section class="page page-add" id="page-add">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2 class="form-title">📢 Report a Lost or Found Item</h2>
+                    <p class="form-subtitle">Fill in the details below to help reunite items with their owners.</p>
+                </div>
+                <form id="item-form" class="item-form" novalidate>
+                    <div class="form-grid">
+
+                        <!-- Category Selection -->
+                        <div class="form-group full-width">
+                            <label class="form-label">Category <span class="required">*</span></label>
+                            <div class="category-toggle" id="category-toggle">
+                                <button type="button" class="cat-btn active" data-category="lost" id="cat-lost">
+                                    <span class="cat-icon">🔴</span>
+                                    <span class="cat-text">I Lost Something</span>
+                                </button>
+                                <button type="button" class="cat-btn" data-category="found" id="cat-found">
+                                    <span class="cat-icon">🟢</span>
+                                    <span class="cat-text">I Found Something</span>
+                                </button>
+                            </div>
+                            <input type="hidden" id="item-type" value="lost">
+                        </div>
+
+                        <!-- Item Title -->
+                        <div class="form-group">
+                            <label for="item-title" class="form-label">Item Title <span class="required">*</span></label>
+                            <input type="text" id="item-title" class="form-input" placeholder="e.g. Blue Backpack, iPhone 14..." required>
+                            <span class="form-error" id="error-title"></span>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="form-group">
+                            <label for="item-location" class="form-label">Location <span class="required">*</span></label>
+                            <input type="text" id="item-location" class="form-input" placeholder="e.g. Library, Block A, Cafeteria..." required>
+                            <span class="form-error" id="error-location"></span>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group full-width">
+                            <label for="item-description" class="form-label">Description <span class="required">*</span></label>
+                            <textarea id="item-description" class="form-input form-textarea" rows="4" placeholder="Describe the item in detail – color, brand, distinguishing marks..." required></textarea>
+                            <span class="form-error" id="error-description"></span>
+                        </div>
+
+                        <!-- Your Name -->
+                        <div class="form-group">
+                            <label for="item-userName" class="form-label">Your Name <span class="required">*</span></label>
+                            <input type="text" id="item-userName" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                            <span class="form-error" id="error-userName"></span>
+                        </div>
+
+                        <!-- Contact Info -->
+                        <div class="form-group">
+                            <label for="item-contact" class="form-label">Contact Info <span class="required">*</span></label>
+                            <input type="text" id="item-contact" class="form-input" placeholder="Phone number or email address" required>
+                            <span class="form-error" id="error-contact"></span>
+                        </div>
+
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-outline" id="form-reset-btn">Clear Form</button>
+                        <button type="submit" class="btn btn-primary btn-lg" id="form-submit-btn">
+                            <span>📤</span> Submit Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== ITEM DETAIL MODAL ===== -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="item-modal" role="dialog" aria-modal="true">
+            <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-badge-top">
+                    <span class="modal-badge" id="modal-badge"></span>
+                </div>
+                <div class="modal-details">
+                    <h2 class="modal-title" id="modal-title"></h2>
+                    <div class="modal-meta">
+                        <span class="meta-item" id="modal-date"><span class="meta-icon">📅</span> <span></span></span>
+                        <span class="meta-item" id="modal-location"><span class="meta-icon">📍</span> <span></span></span>
+                    </div>
+                    <p class="modal-description" id="modal-description"></p>
+                    <div class="modal-info-grid">
+                        <div class="modal-contact">
+                            <h4>Contact Information</h4>
+                            <p id="modal-contact"></p>
+                        </div>
+                        <div class="modal-reporter">
+                            <h4>Reported By</h4>
+                            <p id="modal-reporter-name"></p>
+                        </div>
+                    </div>
+                    <!-- Action buttons – accessible to everyone -->
+                    <div class="modal-actions" id="modal-actions">
+                        <button class="btn btn-success" id="modal-resolve-btn">
+                            <span>✅</span> Mark as Resolved
+                        </button>
+                        <button class="btn btn-danger" id="modal-delete-btn">
+                            <span>🗑️</span> Delete Item
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONFIRM DIALOG ===== -->
+    <div class="confirm-overlay" id="confirm-overlay">
+        <div class="confirm-dialog" id="confirm-dialog" role="alertdialog" aria-modal="true">
+            <div class="confirm-icon" id="confirm-icon">⚠️</div>
+            <h3 class="confirm-title" id="confirm-title">Are you sure?</h3>
+            <p class="confirm-message" id="confirm-message">This action cannot be undone.</p>
+            <div class="confirm-actions">
+                <button class="btn btn-outline" id="confirm-cancel">Cancel</button>
+                <button class="btn btn-danger" id="confirm-ok">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-icon">🔍</span>
+                <span>Lost<span class="logo-accent">&</span>Found Portal</span>
+            </div>
+            <p class="footer-text">A community-driven platform to help reunite people with their belongings.</p>
+            <p class="footer-copyright">&copy; 2026 Lost & Found Portal. College Web Technology Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
