@@ -116,6 +116,15 @@ Open your browser and go to: **http://localhost:3000**
 
 ---
 
+## ⚠️ Current Limitations
+
+- No authentication or user accounts
+- All users share the same item database
+- Users can manage any reported item
+- Search and filtering are handled on the client side
+
+---
+
 ## 📝 License
 
 This is a college project. Feel free to use and modify!
